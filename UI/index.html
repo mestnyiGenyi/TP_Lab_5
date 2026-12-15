@@ -1,52 +1,177 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Статический прототип АИС Обмен сообщениями — лабораторная работа 5, вариант 22"><title>На связи — обмен сообщениями</title><link rel="stylesheet" href="styles.css"></head><body>
-<a class="skip-link" href="#main">Перейти к содержимому</a>
-<header class="site-header"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">нс</span><span>на связи<span class="brand-sub">пространство для общения</span></span></a><nav class="header-nav" aria-label="Основные разделы"><a href="#home">Главная</a><a href="#contacts">Собеседники</a><a href="#calls">Звонки</a></nav><a class="profile" href="#settings"><span class="avatar small">ДБ</span><span>Данила Б.</span></a></header>
-<div class="workspace"><aside class="sidebar" aria-label="Навигация по общению"><div class="sidebar-top"><h2>Сообщения</h2><a class="new-chat" href="#add-contact" aria-label="Добавить собеседника">＋</a></div><a class="sidebar-search" href="#search">⌕ <span>Найти собеседника</span></a><nav class="chat-list" aria-label="Беседы"><a class="chat-item" href="#chat"><span class="avatar">АК</span><span><strong>Анна Ковалёва</strong><small>До встречи в 16:00!</small></span><span class="unread" aria-label="2 непрочитанных">2</span></a><a class="chat-item" href="#group-created"><span class="avatar purple">УП</span><span><strong>Учебный проект</strong><small>Обсудим вместе</small></span></a></nav><div class="sidebar-note"><span class="note-star" aria-hidden="true">✦</span><p>Больше людей.<br>Больше хороших идей.</p><a href="#group">Создать групповой чат</a></div><nav class="utility-nav" aria-label="Дополнительные разделы"><a href="#settings">Настройки</a><a href="#admin">Администратор</a><a href="#login">Вход и регистрация</a><a href="#empty">Пустая переписка</a><a href="#map">Карта экранов</a><a href="#error">Пример ошибки</a></nav></aside>
-<main id="main" tabindex="-1"><section id="home" class="screen " aria-labelledby="home-title"><div class="page-heading"><p class="eyebrow">ВАШЕ ПРОСТРАНСТВО</p><h1 id="home-title">Хороший разговор начинается здесь</h1></div>
-<div class="hero"><div class="hero-copy"><span class="tag">Всё общение в одном месте</span><h2>На связи.<br>По делу и просто так.</h2><p>Личные сообщения, общие планы и нужные файлы. Выберите беседу слева или найдите первого собеседника.</p><div class="actions"><a class="button primary" href="#search">Найти собеседника</a><a class="button secondary" href="#group">Создать группу</a></div></div><div class="hero-art" aria-hidden="true"><div class="art-bubble art-one">Есть идея!</div><div class="art-bubble art-two">Давай обсудим</div><div class="art-bubble art-three">На связи ✦</div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div></div>
-<div class="section-heading"><h2>Быстрый доступ</h2><span class="muted">Продолжите с нужного места</span></div><div class="quick-grid"><a class="quick-card" href="#chat"><span class="card-icon">✉</span><h3>Переписка</h3><p>Откройте диалог с Анной и посмотрите сообщения.</p></a><a class="quick-card" href="#contacts"><span class="card-icon">◎</span><h3>Собеседники</h3><p>Просмотрите контакты или добавьте нового человека.</p></a><a class="quick-card" href="#calls"><span class="card-icon">◔</span><h3>История звонков</h3><p>Входящие, исходящие и пропущенные вызовы.</p></a></div>
-</section>
-<section id="chat" class="screen " aria-labelledby="chat-title"><div class="page-heading"><p class="eyebrow">ЛИЧНАЯ ПЕРЕПИСКА</p><h1 id="chat-title">Анна Ковалёва</h1></div>
-<div class="chat-toolbar"><span class="presence">Была недавно</span><div class="actions"><a class="button secondary" href="#call">Позвонить</a><a class="button secondary" href="#message-search">Найти сообщение</a></div></div><div class="conversation" aria-label="История сообщений"><p class="date-divider">Сегодня, 23 ноября</p><article class="message incoming"><p class="message-author">Анна Ковалёва</p><p>Привет! Посмотрела макет. Предлагаю обсудить детали после занятий.</p><time datetime="2026-11-23T14:20">14:20</time></article><article class="message outgoing"><p>Привет! Да, давай. Я подготовил материалы для обсуждения.</p><div class="attachment"><span aria-hidden="true">▤</span><span><strong>Материалы.pdf</strong><small>PDF · 240 КБ · пример вложения</small></span></div><div class="message-bottom"><time datetime="2026-11-23T14:22">14:22 · доставлено</time><a href="#edit">Изменить</a><a href="#delete">Удалить</a></div></article><article class="message incoming"><p class="message-author">Анна Ковалёва</p><p>Отлично, тогда до встречи в 16:00!</p><time datetime="2026-11-23T14:24">14:24</time></article><a class="history-link" href="#history">Показать более ранние сообщения</a></div>
-<form action="#sent" method="get" class="composer"><label for="message-text">Новое сообщение</label><textarea id="message-text" name="message" placeholder="Напишите Анне…" rows="2" required></textarea><div class="composer-bottom"><label class="file-control" for="attachment">Прикрепить файл<input id="attachment" type="file" name="attachment"></label><button class="button primary" type="submit">Отправить</button></div></form>
-</section>
-<section id="history" class="screen " aria-labelledby="history-title"><div class="page-heading"><p class="eyebrow">ПЕРЕПИСКА С АННОЙ</p><h1 id="history-title">Ранние сообщения</h1></div><div class="panel"><p class="date-divider">22 ноября</p><article class="message incoming"><p class="message-author">Анна Ковалёва</p><p>Давай завтра посмотрим новый вариант интерфейса.</p><time datetime="2026-11-22T18:10">18:10</time></article><article class="message outgoing"><p>Договорились. Пришлю материалы после занятий.</p><time datetime="2026-11-22T18:12">18:12</time></article><div class="actions"><a class="button secondary" href="#chat">К последним сообщениям</a></div></div></section>
-<section id="sent" class="screen narrow" aria-labelledby="sent-title"><div class="page-heading"><p class="eyebrow">ОТПРАВКА</p><h1 id="sent-title">Сообщение подготовлено</h1></div><div class="result panel"><span class="result-symbol">✓</span><h2>Так выглядит результат отправки</h2><p>В рабочем приложении новое сообщение появится в переписке. В учебном макете данные не отправляются и не сохраняются.</p><a class="button primary" href="#chat">Вернуться к переписке</a></div></section>
-<section id="edit" class="screen narrow" aria-labelledby="edit-title"><div class="page-heading"><p class="eyebrow">ПЕРЕПИСКА</p><h1 id="edit-title">Изменить сообщение</h1></div><div class="panel"><form action="#saved" method="get" class="form-grid"><label class="field" for="edit-text"><span>Текст сообщения</span><textarea id="edit-text" name="edit-text" rows="4" placeholder="" required>Привет! Да, давай. Я подготовил материалы для обсуждения.</textarea></label><div class="actions"><button type="submit" class="button primary">Сохранить изменения</button><a class="button secondary" href="#chat">Отмена</a></div></form><p class="help">Изменять можно только собственные сообщения. Форма показывает редактирование выбранного сообщения.</p></div></section>
-<section id="delete" class="screen narrow" aria-labelledby="delete-title"><div class="page-heading"><p class="eyebrow">ПОДТВЕРЖДЕНИЕ</p><h1 id="delete-title">Удалить сообщение</h1></div><div class="panel"><p>Вы выбрали своё сообщение:</p><blockquote>Привет! Да, давай. Я подготовил материалы для обсуждения.</blockquote><p>После подтверждения в рабочем приложении сообщение будет скрыто у всех участников. Отменить это действие нельзя.</p><div class="actions"><a class="button danger" href="#deleted">Подтвердить удаление</a><a class="button secondary" href="#chat">Оставить сообщение</a></div></div></section>
-<section id="deleted" class="screen narrow" aria-labelledby="deleted-title"><div class="page-heading"><p class="eyebrow">СОСТОЯНИЕ ПЕРЕПИСКИ</p><h1 id="deleted-title">Удаление подтверждено</h1></div><div class="panel"><p class="deleted-message">Сообщение удалено</p><p class="muted">Показано состояние после удаления. Пример исходной переписки остаётся доступен.</p><a class="button primary" href="#chat">К переписке</a></div></section>
-<section id="contacts" class="screen " aria-labelledby="contacts-title"><div class="page-heading"><p class="eyebrow">КОНТАКТЫ</p><h1 id="contacts-title">Собеседники</h1></div><div class="toolbar"><span>3 контакта</span><div class="actions"><a class="button secondary" href="#search">Найти</a><a class="button primary" href="#add-contact">Добавить собеседника</a></div></div><div class="panel"><nav class="filter-row" aria-label="Сортировка контактов"><a class="chip active" href="#contacts">А — Я</a><a class="chip" href="#contacts-reverse">Я — А</a><a class="chip" href="#contacts-recent">Недавние</a></nav><a class="person " href="#chat"><span class="avatar">АК</span><span><strong>Анна Ковалёва</strong><small>@anna.k · +375 29 123-45-67</small></span><span class="person-tail">Открыть</span></a><a class="person " href="#mark-detail"><span class="avatar">МИ</span><span><strong>Марк Иванов</strong><small>@mark.i · личный контакт</small></span><span class="person-tail">Открыть</span></a><a class="person " href="#olga-detail"><span class="avatar">ОС</span><span><strong>Ольга Соколова</strong><small>@olga.s · личный контакт</small></span><span class="person-tail">Открыть</span></a><p class="help">Показаны все 3 контакта.</p></div></section>
-<section id="contacts-reverse" class="screen " aria-labelledby="contacts-reverse-title"><div class="page-heading"><p class="eyebrow">СОРТИРОВКА</p><h1 id="contacts-reverse-title">Собеседники от Я до А</h1></div><div class="panel"><a class="person " href="#olga-detail"><span class="avatar">ОС</span><span><strong>Ольга Соколова</strong><small>@olga.s</small></span><span class="person-tail">Открыть</span></a><a class="person " href="#mark-detail"><span class="avatar">МИ</span><span><strong>Марк Иванов</strong><small>@mark.i</small></span><span class="person-tail">Открыть</span></a><a class="person " href="#chat"><span class="avatar">АК</span><span><strong>Анна Ковалёва</strong><small>@anna.k</small></span><span class="person-tail">Открыть</span></a><a class="button secondary" href="#contacts">Вернуть А — Я</a></div></section>
-<section id="contacts-recent" class="screen " aria-labelledby="contacts-recent-title"><div class="page-heading"><p class="eyebrow">ФИЛЬТР</p><h1 id="contacts-recent-title">Недавние собеседники</h1></div><div class="panel"><a class="person " href="#chat"><span class="avatar">АК</span><span><strong>Анна Ковалёва</strong><small>Переписка сегодня, 14:24</small></span><span class="person-tail">Открыть</span></a><p class="help">Показан пример списка с фильтром «Общались сегодня».</p><a class="button secondary" href="#contacts">Все собеседники</a></div></section>
-<section id="contact-detail" class="screen narrow" aria-labelledby="contact-detail-title"><div class="page-heading"><p class="eyebrow">ПРОСМОТР</p><h1 id="contact-detail-title">Карточка собеседника</h1></div><div class="panel"><h2>Контакт в вашем списке</h2><p>Этот экран демонстрирует карточку выбранного собеседника: имя, логин, телефон и переход к переписке.</p><p class="help">Подробная примерная переписка подготовлена для Анны Ковалёвой.</p><div class="actions"><a class="button primary" href="#chat">Открыть пример переписки</a><a class="button secondary" href="#contacts">К списку</a></div></div></section>
-<section id="search" class="screen narrow" aria-labelledby="search-title"><div class="page-heading"><p class="eyebrow">ПОИСК</p><h1 id="search-title">Найти собеседника</h1></div><div class="panel"><form action="#search-result" method="get" class="form-grid"><label class="field" for="contact-query"><span>Логин или номер телефона</span><input id="contact-query" name="contact-query" type="text" placeholder="Например, @anna.k" required></label><div class="actions"><button type="submit" class="button primary">Показать пример результата</button><a class="button secondary" href="#contacts">Отмена</a></div></form><p class="help">Введите логин или номер. Кнопка открывает заранее подготовленный пример результата поиска.</p></div></section>
-<section id="search-result" class="screen " aria-labelledby="search-result-title"><div class="page-heading"><p class="eyebrow">ПОИСК СОБЕСЕДНИКА</p><h1 id="search-result-title">Результат поиска</h1></div><div class="panel"><a class="person " href="#chat"><span class="avatar">АК</span><span><strong>Анна Ковалёва</strong><small>@anna.k · уже в вашем списке</small></span><span class="person-tail">Открыть</span></a><a class="person " href="#add-contact"><span class="avatar">ДО</span><span><strong>Денис Орлов</strong><small>@denis.o · найденный пользователь</small></span><span class="person-tail">Открыть</span></a><div class="actions"><a class="button secondary" href="#search">Изменить запрос</a><a class="button secondary" href="#no-results">Пример: ничего не найдено</a></div><p class="help">Результаты демонстрационные и не зависят от введённого запроса.</p></div></section>
-<section id="no-results" class="screen narrow" aria-labelledby="no-results-title"><div class="page-heading"><p class="eyebrow">ПУСТОЙ РЕЗУЛЬТАТ</p><h1 id="no-results-title">Ничего не найдено</h1></div><div class="empty panel"><span class="empty-icon">⌕</span><h2>Попробуйте другой запрос</h2><p>Проверьте логин или введите номер телефона полностью.</p><a class="button primary" href="#search">Повторить поиск</a></div></section>
-<section id="add-contact" class="screen narrow" aria-labelledby="add-contact-title"><div class="page-heading"><p class="eyebrow">НОВЫЙ КОНТАКТ</p><h1 id="add-contact-title">Добавить собеседника</h1></div><div class="panel"><form action="#contact-added" method="get" class="form-grid"><label class="field" for="new-contact"><span>Логин или телефон</span><input id="new-contact" name="new-contact" type="text" placeholder="@denis.o или +375…" required></label><div class="actions"><button type="submit" class="button primary">Добавить в список</button><a class="button secondary" href="#contacts">Отмена</a></div></form><p class="help">В рабочем приложении найденная учётная запись будет добавлена без дублирования.</p></div></section>
-<section id="contact-added" class="screen narrow" aria-labelledby="contact-added-title"><div class="page-heading"><p class="eyebrow">ПРИМЕР РЕЗУЛЬТАТА</p><h1 id="contact-added-title">Собеседник добавлен</h1></div><div class="panel"><a class="person " href="#denis-detail"><span class="avatar">ДО</span><span><strong>Денис Орлов</strong><small>@denis.o · пример нового контакта</small></span><span class="person-tail">Открыть</span></a><p class="help">Это заранее подготовленный результат добавления.</p><a class="button primary" href="#contacts">К собеседникам</a></div></section>
-<section id="group" class="screen narrow" aria-labelledby="group-title"><div class="page-heading"><p class="eyebrow">СОВМЕСТНОЕ ОБЩЕНИЕ</p><h1 id="group-title">Создать групповой чат</h1></div><div class="panel"><form action="#group-created" method="get" class="form-grid"><label class="field" for="group-name"><span>Название группы</span><input id="group-name" name="group-name" type="text" placeholder="Например, Учебный проект" required maxlength="80"></label><fieldset><legend>Участники</legend><p class="help">Выберите минимум двух собеседников. Создатель включается автоматически.</p><label class="check"><input type="checkbox" name="anna" checked> Анна Ковалёва</label><label class="check"><input type="checkbox" name="mark" checked> Марк Иванов</label><label class="check"><input type="checkbox" name="olga"> Ольга Соколова</label></fieldset><div class="actions"><button type="submit" class="button primary">Создать группу</button><a class="button secondary" href="#home">Отмена</a></div></form></div></section>
-<section id="group-created" class="screen narrow" aria-labelledby="group-created-title"><div class="page-heading"><p class="eyebrow">ПРИМЕР ГРУППОВОГО ЧАТА</p><h1 id="group-created-title">Учебный проект</h1></div><div class="panel"><span class="tag">3 участника</span><h2>Общий разговор готов</h2><p>Данила, Анна и Марк — пример состава новой группы. Введённое название и выбор участников в статическом макете не сохраняются.</p><a class="button primary" href="#home">Назад к главной</a></div></section>
-<section id="message-search" class="screen narrow" aria-labelledby="message-search-title"><div class="page-heading"><p class="eyebrow">АННА КОВАЛЁВА</p><h1 id="message-search-title">Поиск в переписке</h1></div><div class="panel"><form action="#message-result" method="get" class="form-grid"><label class="field" for="message-query"><span>Слова из сообщения</span><input id="message-query" name="message-query" type="text" placeholder="материалы" required></label><div class="actions"><button type="submit" class="button primary">Показать пример совпадения</button><a class="button secondary" href="#chat">Отмена</a></div></form></div></section>
-<section id="message-result" class="screen narrow" aria-labelledby="message-result-title"><div class="page-heading"><p class="eyebrow">ПРИМЕР ПОИСКА</p><h1 id="message-result-title">Найденное сообщение</h1></div><div class="panel"><blockquote>Я подготовил <mark>материалы</mark> для обсуждения.</blockquote><p class="help">Показано заранее подготовленное совпадение.</p><a class="button primary" href="#chat">Открыть переписку</a></div></section>
-<section id="calls" class="screen " aria-labelledby="calls-title"><div class="page-heading"><p class="eyebrow">ВСЕ ВЫЗОВЫ</p><h1 id="calls-title">История звонков</h1></div><div class="panel"><nav class="filter-row" aria-label="Фильтр звонков"><a class="chip active" href="#calls">Все</a><a class="chip" href="#calls-missed">Пропущенные</a><a class="chip" href="#calls-old">Сначала старые</a></nav><ul class="call-list"><li><span class="avatar">АК</span><div><strong>Анна Ковалёва</strong><p>Исходящий · сегодня, 12:30</p></div><span class="call-duration">04:32</span></li><li><span class="avatar pink">МИ</span><div><strong>Марк Иванов</strong><p>Пропущенный · вчера, 18:05</p></div><span class="status warning">Нет ответа</span></li></ul><a class="button secondary" href="#calls-old">Более ранние звонки</a></div></section>
-<section id="calls-missed" class="screen " aria-labelledby="calls-missed-title"><div class="page-heading"><p class="eyebrow">ФИЛЬТР</p><h1 id="calls-missed-title">Пропущенные звонки</h1></div><div class="panel"><h2>Марк Иванов</h2><p>22 ноября, 18:05 · нет ответа</p><a class="button secondary" href="#calls">Все звонки</a></div></section>
-<section id="calls-old" class="screen " aria-labelledby="calls-old-title"><div class="page-heading"><p class="eyebrow">ИСТОРИЯ</p><h1 id="calls-old-title">Более ранние звонки</h1></div><div class="panel"><h2>Ольга Соколова</h2><p>21 ноября, 10:40 · входящий · 02:18</p><h2>Марк Иванов</h2><p>22 ноября, 18:05 · пропущенный</p><p class="help">Записи расположены от старых к новым.</p><a class="button secondary" href="#calls">К последним звонкам</a></div></section>
-<section id="call" class="screen narrow" aria-labelledby="call-title"><div class="page-heading"><p class="eyebrow">ЗВОНОК</p><h1 id="call-title">Вызов Анне</h1></div><div class="panel empty"><span class="avatar large">АК</span><h2>Анна Ковалёва</h2><p>+375 29 123-45-67</p><p class="muted">Пример экрана исходящего вызова</p><div class="actions centered"><a class="button danger" href="#calls">Завершить вызов</a><a class="button secondary" href="#error">Пример ошибки связи</a></div></div></section>
-<section id="settings" class="screen narrow" aria-labelledby="settings-title"><div class="page-heading"><p class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</p><h1 id="settings-title">Настройки приложения</h1></div><div class="panel"><form action="#saved" method="get" class="form-grid"><fieldset><legend>Уведомления</legend><label class="check"><input type="checkbox" name="notifications" checked> Показывать уведомления о сообщениях</label><label class="check"><input type="checkbox" name="sounds"> Включить звуки уведомлений</label></fieldset><label class="field" for="theme"><span>Оформление</span><select id="theme" name="theme"><option>Светлое</option><option>Как в системе</option></select></label><div class="actions"><button type="submit" class="button primary">Сохранить настройки</button><a class="button secondary" href="#home">Отмена</a></div></form></div></section>
-<section id="saved" class="screen narrow" aria-labelledby="saved-title"><div class="page-heading"><p class="eyebrow">РЕЗУЛЬТАТ</p><h1 id="saved-title">Изменения подтверждены</h1></div><div class="panel result"><span class="result-symbol">✓</span><h2>Пример успешного сохранения</h2><p>В статическом макете введённые изменения не применяются к данным.</p><div class="actions centered"><a class="button primary" href="#chat">К переписке</a><a class="button secondary" href="#settings">В настройки</a></div></div></section>
-<section id="login" class="screen narrow" aria-labelledby="login-title"><div class="page-heading"><p class="eyebrow">ВХОД В ПРИЛОЖЕНИЕ</p><h1 id="login-title">С возвращением</h1></div><div class="panel"><form action="#home" method="get" class="form-grid"><label class="field" for="login-field"><span>Логин</span><input id="login-field" name="login" type="text" placeholder="Ваш логин" required autocomplete="username"></label><label class="field" for="password"><span>Пароль</span><input id="password" type="password" placeholder="Пароль" required autocomplete="current-password"></label><div class="actions"><button type="submit" class="button primary">Войти</button><a class="button secondary" href="#home">Отмена</a></div></form><p class="help">Для макета используйте вымышленные данные. Настоящая проверка пароля не выполняется.</p><a href="#register">Создать учётную запись</a></div></section>
-<section id="register" class="screen narrow" aria-labelledby="register-title"><div class="page-heading"><p class="eyebrow">РЕГИСТРАЦИЯ</p><h1 id="register-title">Создать учётную запись</h1></div><div class="panel"><form action="#registered" method="get" class="form-grid"><label class="field" for="reg-name"><span>ФИО</span><input id="reg-name" name="reg-name" type="text" placeholder="" required autocomplete="name"></label><label class="field" for="reg-phone"><span>Телефон</span><input id="reg-phone" name="reg-phone" type="tel" placeholder="+375…" required autocomplete="tel"></label><label class="field" for="reg-email"><span>Email</span><input id="reg-email" name="reg-email" type="email" placeholder="" required autocomplete="email"></label><label class="field" for="reg-login"><span>Логин</span><input id="reg-login" name="reg-login" type="text" placeholder="" required autocomplete="username"></label><label class="field" for="reg-password"><span>Пароль</span><input id="reg-password" type="password" placeholder="" required minlength="8" autocomplete="new-password"></label><div class="actions"><button type="submit" class="button primary">Зарегистрироваться</button><a class="button secondary" href="#login">Отмена</a></div></form><p class="help">Используйте вымышленные сведения. Форма не отправляет данные на сервер.</p></div></section>
-<section id="registered" class="screen narrow" aria-labelledby="registered-title"><div class="page-heading"><p class="eyebrow">ПРИМЕР РЕЗУЛЬТАТА</p><h1 id="registered-title">Регистрация подготовлена</h1></div><div class="panel"><h2>Так выглядит успешная регистрация</h2><p>В макете учётная запись не создаётся. Можно перейти к форме входа.</p><a class="button primary" href="#login">Перейти ко входу</a></div></section>
-<section id="error" class="screen narrow" aria-labelledby="error-title"><div class="page-heading"><p class="eyebrow">ОШИБКА СОЕДИНЕНИЯ</p><h1 id="error-title">Не удалось выполнить действие</h1></div><div class="panel error-panel"><span class="error-code">503</span><h2>Связь временно недоступна</h2><p>Проверьте подключение и повторите попытку. Отсутствие подтверждения не означает, что сообщение не сохранилось.</p><div class="actions"><a class="button primary" href="#chat">Повторить попытку</a><a class="button secondary" href="#home">На главную</a></div></div></section>
-<section id="admin" class="screen " aria-labelledby="admin-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="admin-title">Управление пользователями</h1></div><div class="toolbar"><span>Управление учётными записями</span><a class="button primary" href="#admin-add">Добавить пользователя</a></div><div class="panel"><div class="filter-row"><a class="button secondary" href="#admin-search">Найти пользователя</a><a class="button secondary" href="#blocked">Только заблокированные</a></div><ul class="admin-list"><li><span class="avatar">АК</span><div><strong>Анна Ковалёва</strong><small>@anna.k · активна</small></div><div class="actions"><a class="button secondary" href="#admin-edit">Изменить</a><a class="button secondary" href="#block">Заблокировать</a><a class="button danger-text" href="#admin-delete">Удалить</a></div></li></ul><p class="help">Изменение и удаление учётной записи доступны только администратору.</p><div class="actions"><a class="button secondary" href="#broadcast">Реклама и уведомления</a><a class="button secondary" href="#update">Обновление функций</a></div></div></section>
-<section id="admin-edit" class="screen narrow" aria-labelledby="admin-edit-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="admin-edit-title">Изменить пользователя</h1></div><div class="panel"><form action="#admin-result" method="get" class="form-grid"><label class="field" for="admin-name"><span>ФИО</span><input id="admin-name" name="admin-name" type="text" value="Анна Ковалёва" placeholder="" required></label><label class="field" for="admin-login"><span>Логин</span><input id="admin-login" name="admin-login" type="text" value="anna.k" placeholder="" required></label><label class="field" for="admin-phone"><span>Телефон</span><input id="admin-phone" name="admin-phone" type="tel" value="+375291234567" placeholder="" required></label><label class="field" for="admin-email"><span>Email</span><input id="admin-email" name="admin-email" type="email" value="anna@example.com" placeholder="" required></label><div class="actions"><button type="submit" class="button primary">Сохранить изменения</button><a class="button secondary" href="#admin">Отмена</a></div></form></div></section>
-<section id="admin-add" class="screen narrow" aria-labelledby="admin-add-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="admin-add-title">Добавить пользователя</h1></div><div class="panel"><form action="#admin-result" method="get" class="form-grid"><label class="field" for="new-user-name"><span>ФИО</span><input id="new-user-name" name="new-user-name" type="text" placeholder="" required></label><label class="field" for="new-user-login"><span>Логин</span><input id="new-user-login" name="new-user-login" type="text" placeholder="" required></label><label class="field" for="new-user-phone"><span>Телефон</span><input id="new-user-phone" name="new-user-phone" type="tel" placeholder="" required></label><label class="field" for="new-user-email"><span>Email</span><input id="new-user-email" name="new-user-email" type="email" placeholder="" required></label><label class="field" for="new-user-password"><span>Временный пароль</span><input id="new-user-password" type="password" placeholder="" required minlength="8"></label><div class="actions"><button type="submit" class="button primary">Добавить пользователя</button><a class="button secondary" href="#admin">Отмена</a></div></form><p class="help">Показывает создание учётной записи администратором. Введите вымышленные данные.</p></div></section>
-<section id="admin-search" class="screen narrow" aria-labelledby="admin-search-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="admin-search-title">Поиск пользователя</h1></div><div class="panel"><form action="#admin" method="get" class="form-grid"><label class="field" for="admin-query"><span>Логин или телефон</span><input id="admin-query" name="admin-query" type="text" placeholder="" required></label><div class="actions"><button type="submit" class="button primary">Показать пример результата</button><a class="button secondary" href="#admin">Отмена</a></div></form></div></section>
-<section id="admin-delete" class="screen narrow" aria-labelledby="admin-delete-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="admin-delete-title">Удалить учётную запись</h1></div><div class="panel"><h2>Анна Ковалёва · @anna.k</h2><p>Подтвердите удаление учётной записи. В рабочем приложении операция требует административных полномочий и отдельного подтверждения.</p><div class="actions"><a class="button danger" href="#admin-result">Подтвердить удаление</a><a class="button secondary" href="#admin">Отмена</a></div></div></section>
-<section id="block" class="screen narrow" aria-labelledby="block-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="block-title">Заблокировать пользователя</h1></div><div class="panel"><h2>Анна Ковалёва · @anna.k</h2><form action="#blocked" method="get" class="form-grid"><label class="field" for="block-reason"><span>Основание блокировки</span><textarea id="block-reason" name="block-reason" rows="4" placeholder="Укажите причину" required></textarea></label><div class="actions"><button type="submit" class="button primary">Подтвердить блокировку</button><a class="button secondary" href="#admin">Отмена</a></div></form></div></section>
-<section id="blocked" class="screen " aria-labelledby="blocked-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="blocked-title">Заблокированные пользователи</h1></div><div class="panel"><h2>Анна Ковалёва</h2><span class="status warning">Заблокирована</span><p>Пример состояния учётной записи с запретом пользовательских операций.</p><a class="button secondary" href="#admin">Все пользователи</a></div></section>
-<section id="broadcast" class="screen narrow" aria-labelledby="broadcast-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="broadcast-title">Создать рассылку</h1></div><div class="panel"><form action="#admin-result" method="get" class="form-grid"><label class="field" for="broadcast-type"><span>Тип</span><select id="broadcast-type" name="broadcast-type"><option>Уведомление</option><option>Реклама</option></select></label><label class="field" for="audience"><span>Адресаты</span><select id="audience" name="audience"><option>Все пользователи</option><option>Участники учебного проекта</option></select></label><label class="field" for="broadcast-text"><span>Текст рассылки</span><textarea id="broadcast-text" name="broadcast-text" rows="4" placeholder="Введите сообщение пользователям" required></textarea></label><div class="actions"><button type="submit" class="button primary">Подтвердить рассылку</button><a class="button secondary" href="#admin">Отмена</a></div></form></div></section>
-<section id="update" class="screen narrow" aria-labelledby="update-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="update-title">Обновление функций</h1></div><div class="panel"><span class="tag">Доступна версия 1.1</span><h2>Улучшения работы с вложениями</h2><p>Проверьте выбранное обновление перед запуском.</p><div class="actions"><a class="button primary" href="#admin-result">Подтвердить обновление</a><a class="button secondary" href="#admin">Отмена</a></div></div></section>
-<section id="admin-result" class="screen narrow" aria-labelledby="admin-result-title"><div class="page-heading"><p class="eyebrow">АДМИНИСТРАТОР</p><h1 id="admin-result-title">Операция подтверждена</h1></div><div class="panel"><h2>Пример результата административной операции</h2><p>В рабочей системе результат и исполнитель будут записаны в журнал. Этот статический экран не изменяет учётные записи и не запускает рассылки или обновления.</p><a class="button primary" href="#admin">К управлению</a></div></section>
-<section id="map" class="screen " aria-labelledby="map-title"><div class="page-heading"><p class="eyebrow">ПРОТОТИП ИНТЕРФЕЙСА</p><h1 id="map-title">Карта экранов</h1></div><p class="muted">Ссылки показывают переходы между состояниями одной страницы. Название связи соответствует элементу интерфейса.</p><ol class="screen-map"><li><a href="#home">Главная</a><span class="flow-caption">Связь: «Найти собеседника»</span><a href="#search">Поиск</a></li><li><a href="#search">Поиск</a><span class="flow-caption">Связь: «Показать пример результата»</span><a href="#search-result">Результат</a></li><li><a href="#search-result">Результат</a><span class="flow-caption">Связь: «Найденный пользователь»</span><a href="#add-contact">Добавление</a></li><li><a href="#chat">Переписка</a><span class="flow-caption">Связь: «Изменить»</span><a href="#edit">Редактирование</a></li><li><a href="#chat">Переписка</a><span class="flow-caption">Связь: «Удалить»</span><a href="#delete">Удаление</a></li><li><a href="#home">Главная</a><span class="flow-caption">Связь: «Создать группу»</span><a href="#group">Группа</a></li><li><a href="#chat">Переписка</a><span class="flow-caption">Связь: «Позвонить»</span><a href="#call">Вызов</a></li><li><a href="#call">Вызов</a><span class="flow-caption">Связь: «Пример ошибки связи»</span><a href="#error">Ошибка</a></li><li><a href="#admin">Администратор</a><span class="flow-caption">Связь: «Добавить пользователя»</span><a href="#admin-add">Добавление пользователя</a></li><li><a href="#admin">Администратор</a><span class="flow-caption">Связь: «Изменить»</span><a href="#admin-edit">Редактирование пользователя</a></li><li><a href="#admin">Администратор</a><span class="flow-caption">Связь: «Удалить»</span><a href="#admin-delete">Удаление пользователя</a></li><li><a href="#login">Вход</a><span class="flow-caption">Связь: «Создать учётную запись»</span><a href="#register">Регистрация</a></li></ol><div class="actions"><a class="button secondary" href="#empty">Пустая переписка</a><a class="button secondary" href="#login">Вход</a><a class="button secondary" href="#error">Ошибка</a><a class="button secondary" href="#no-results">Пустой поиск</a></div></section><section id="mark-detail" class="screen narrow" aria-labelledby="mark-detail-title"><div class="page-heading"><p class="eyebrow">КАРТОЧКА СОБЕСЕДНИКА</p><h1 id="mark-detail-title">Марк Иванов</h1></div><div class="panel"><p>Логин: @mark.i</p><p>Учебный пример зарегистрированного собеседника.</p><a class="button secondary" href="#contacts">К списку собеседников</a></div></section><section id="olga-detail" class="screen narrow" aria-labelledby="olga-detail-title"><div class="page-heading"><p class="eyebrow">КАРТОЧКА СОБЕСЕДНИКА</p><h1 id="olga-detail-title">Ольга Соколова</h1></div><div class="panel"><p>Логин: @olga.s</p><p>Учебный пример зарегистрированного собеседника.</p><a class="button secondary" href="#contacts">К списку собеседников</a></div></section><section id="denis-detail" class="screen narrow" aria-labelledby="denis-detail-title"><div class="page-heading"><p class="eyebrow">КАРТОЧКА СОБЕСЕДНИКА</p><h1 id="denis-detail-title">Денис Орлов</h1></div><div class="panel"><p>Логин: @denis.o</p><p>Учебный пример зарегистрированного собеседника.</p><a class="button secondary" href="#contacts">К списку собеседников</a></div></section><section id="empty" class="screen" aria-labelledby="empty-title"><div class="page-heading"><p class="eyebrow">СООБЩЕНИЯ</p><h1 id="empty-title">Выберите беседу</h1></div><div class="panel empty"><span class="empty-icon" aria-hidden="true">✉</span><h2>Здесь появится ваша переписка</h2><p>Откройте беседу в меню слева или добавьте собеседника.</p><a class="button primary" href="#add-contact">Добавить собеседника</a></div></section></main></div><footer class="site-footer"><span>На связи · АИС «Обмен сообщениями»</span><span>Учебный прототип · Вариант 22 · Булынко Д. С., 7а · 2026</span><a href="#map">Все экраны</a></footer></body></html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="АИС Обмен сообщениями — лабораторная работа 6, вариант 22" />
+    <title>На связи — обмен сообщениями</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="js/config.js"></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/message-collection.js"></script>
+    <script defer src="js/messenger-model.js"></script>
+    <script defer src="js/messenger-view.js"></script>
+    <script defer src="js/app.js"></script>
+    <script defer src="js/console-demo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">нс</span>
+        <span>на связи<span class="brand-sub">пространство для общения</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Основные разделы">
+        <a href="#home">Главная</a>
+        <a href="#contacts">Собеседники</a>
+        <a href="#calls">Звонки</a>
+      </nav>
+      <div id="current-user" class="profile"></div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Навигация по общению">
+        <div class="sidebar-top">
+          <h2>Сообщения</h2>
+          <a class="new-chat" href="#contacts" aria-label="Найти собеседника">＋</a>
+        </div>
+        <a class="sidebar-search" href="#contacts">⌕ Найти собеседника</a>
+        <nav id="chat-list" class="chat-list" aria-label="Беседы"></nav>
+        <div class="sidebar-note">
+          <span class="note-star" aria-hidden="true">✦</span>
+          <p>Больше людей.<br />Больше хороших идей.</p>
+          <a href="#group">Создать групповой чат</a>
+        </div>
+        <nav class="utility-nav" aria-label="Дополнительные разделы">
+          <a href="#settings">Настройки</a>
+          <a id="admin-link" href="#admin" hidden>Администратор</a>
+          <a href="#login">Вход и регистрация</a>
+        </nav>
+      </aside>
+
+      <main id="main" tabindex="-1">
+        <section
+          id="notifications"
+          class="panel section-actions"
+          aria-label="Уведомления"
+          hidden
+        ></section>
+        <section id="home" class="screen" aria-labelledby="home-title">
+          <div class="page-heading">
+            <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО</p>
+            <h1 id="home-title">Хороший разговор начинается здесь</h1>
+          </div>
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="tag">Всё общение в одном месте</span>
+              <h2>На связи.<br />По делу и просто так.</h2>
+              <p>
+                Личные сообщения, общие планы и нужные файлы. Продолжите беседу или найдите первого
+                собеседника.
+              </p>
+              <div class="actions">
+                <a class="button primary" href="#chat">Открыть переписку</a>
+                <a class="button secondary" href="#contacts">Собеседники</a>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-bubble art-one">Есть идея!</div>
+              <div class="art-bubble art-two">Давай обсудим</div>
+              <div class="art-bubble art-three">На связи ✦</div>
+              <span class="orbit orbit-one"></span>
+              <span class="orbit orbit-two"></span>
+            </div>
+          </div>
+          <div id="overview" class="quick-grid"></div>
+        </section>
+
+        <section id="chat" class="screen" aria-labelledby="chat-title">
+          <div class="page-heading">
+            <p class="eyebrow">СООБЩЕНИЯ</p>
+            <h1 id="chat-title"></h1>
+            <p id="chat-details" class="muted"></p>
+          </div>
+          <div id="message-filters" class="panel filter-panel">
+            <label class="field"
+              >Текст сообщения<input id="filter-description" type="search" readonly
+            /></label>
+            <label class="field"
+              >Автор<select id="filter-author" aria-readonly="true"></select
+            ></label>
+            <div id="search-actions" class="actions"></div>
+          </div>
+          <p id="message-summary" class="muted" role="status" aria-live="polite"></p>
+          <div id="messages" class="conversation" aria-label="История сообщений"></div>
+          <div id="pagination" class="pagination" aria-label="Страницы сообщений"></div>
+          <div id="composer" class="composer">
+            <label for="message-text">Новое сообщение</label>
+            <textarea
+              id="message-text"
+              maxlength="199"
+              rows="2"
+              placeholder="Напишите сообщение…"
+            ></textarea>
+            <div class="composer-bottom">
+              <span class="muted">Текст до 199 символов · вложения</span>
+              <button type="button" class="button primary" data-action="send">Отправить</button>
+            </div>
+          </div>
+          <div id="guest-message" class="panel" hidden>
+            <p>Войдите, чтобы просматривать переписку и отправлять сообщения.</p>
+            <a href="#login" class="button primary">Войти</a>
+          </div>
+        </section>
+
+        <section id="contacts" class="screen" aria-labelledby="contacts-title">
+          <div class="page-heading">
+            <p class="eyebrow">ВАШ КРУГ ОБЩЕНИЯ</p>
+            <h1 id="contacts-title">Собеседники</h1>
+            <p class="muted">Добавляйте людей по логину или номеру телефона.</p>
+          </div>
+          <div id="contact-actions" class="actions section-actions"></div>
+          <div id="contacts-list" class="panel"></div>
+        </section>
+
+        <section id="calls" class="screen" aria-labelledby="calls-title">
+          <div class="page-heading">
+            <p class="eyebrow">ВСЕГДА НА СВЯЗИ</p>
+            <h1 id="calls-title">История звонков</h1>
+          </div>
+          <div class="panel"><ul id="calls-list" class="call-list"></ul></div>
+        </section>
+
+        <section id="group" class="screen narrow" aria-labelledby="group-title">
+          <div class="page-heading"><h1 id="group-title">Групповые чаты</h1></div>
+          <div id="groups-list" class="panel"></div>
+        </section>
+
+        <section id="settings" class="screen narrow" aria-labelledby="settings-title">
+          <div class="page-heading"><h1 id="settings-title">Настройки приложения</h1></div>
+          <div id="settings-content" class="panel"></div>
+        </section>
+
+        <section id="admin" class="screen" aria-labelledby="admin-title">
+          <div class="page-heading">
+            <p class="eyebrow">УПРАВЛЕНИЕ</p>
+            <h1 id="admin-title">Администратор</h1>
+          </div>
+          <div id="admin-content" class="panel"></div>
+        </section>
+
+        <section id="login" class="screen narrow" aria-labelledby="login-title">
+          <div class="page-heading"><h1 id="login-title">Вход и регистрация</h1></div>
+          <div id="account-content" class="panel"></div>
+        </section>
+        <noscript
+          ><p class="panel">Для работы приложения включите JavaScript в браузере.</p></noscript
+        >
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>На связи · АИС «Обмен сообщениями»</span>
+      <span>Лабораторная работа 6 · Вариант 22 · Группа 7а · 2026</span>
+      <span id="app-version"></span>
+    </footer>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

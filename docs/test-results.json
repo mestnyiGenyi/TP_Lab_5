@@ -1,0 +1,240 @@
+{
+  "passed": 51,
+  "total": 51,
+  "results": [
+    {
+      "test": "Начальная коллекция содержит 24 сообщения",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Сортировка id по умолчанию и top=10",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Пагинация skip=10, top=10",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "top=0 и страница за пределами массива",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Некорректная пагинация отклоняется",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Фильтр по автору",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Поиск по тексту без учёта регистра",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Фильтры по всем полям",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Сортировки по всем полям в обоих направлениях",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Сортировка по дате убывания",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Интервал дат",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Некорректный фильтр отклоняется",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "getObj для существующего и неизвестного id",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Защитное копирование Date, вложений и массива",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Валидное сообщение принимается",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Все обязательные поля проверяются",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Пустые поля и неверные типы отклоняются",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Граница длины 199 и 200",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "URL и вложения проверяются",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Добавление и отклонение повторного id",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Фильтр по необязательному photoLink",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Редактирование и сохранение остальных полей",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "id, author, createdAt неизменяемы",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Невалидная правка атомарна",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Неизвестный id и пустая правка отклоняются",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Удаление и повторное удаление",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "addAll возвращает отклонённые объекты",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Некорректный массив отклоняется",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "clear очищает коллекцию",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "DOM: сообщения и права автора",
+      "passed": true
+    },
+    {
+      "test": "DOM: пагинация и сортировка",
+      "passed": true
+    },
+    {
+      "test": "DOM: фильтр по автору и описанию",
+      "passed": true
+    },
+    {
+      "test": "DOM: пустая выборка",
+      "passed": true
+    },
+    {
+      "test": "DOM: добавление и вложение",
+      "passed": true
+    },
+    {
+      "test": "DOM: редактирование обновляет текст",
+      "passed": true
+    },
+    {
+      "test": "DOM: удаление убирает сообщение",
+      "passed": true
+    },
+    {
+      "test": "Права: чужие сообщения и неизменяемые поля",
+      "passed": true
+    },
+    {
+      "test": "DOM: небезопасный текст не исполняется",
+      "passed": true
+    },
+    {
+      "test": "Права: гость не читает и не меняет переписку",
+      "passed": true
+    },
+    {
+      "test": "Контакты: логин, телефон и защита от дублей",
+      "passed": true
+    },
+    {
+      "test": "Контакты: автоматическое добавление после сообщения",
+      "passed": true
+    },
+    {
+      "test": "Права: изоляция чужой беседы",
+      "passed": true
+    },
+    {
+      "test": "Группа: создание и сообщение",
+      "passed": true
+    },
+    {
+      "test": "Настройки и журнал звонков",
+      "passed": true
+    },
+    {
+      "test": "Администратор: проверка роли и блокировка",
+      "passed": true
+    },
+    {
+      "test": "Рассылка видна обычному пользователю",
+      "passed": true
+    },
+    {
+      "test": "Блокировка запрещает отправку адресату",
+      "passed": true
+    },
+    {
+      "test": "Регистрация: обязательные поля, дубли и пароль",
+      "passed": true
+    },
+    {
+      "test": "DOM: последняя страница корректируется после удаления",
+      "passed": true
+    },
+    {
+      "test": "Мобильная вёрстка без горизонтальной прокрутки",
+      "passed": true
+    },
+    {
+      "test": "Ошибки JavaScript отсутствуют",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
