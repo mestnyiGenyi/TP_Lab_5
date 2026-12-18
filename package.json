@@ -1,12 +1,13 @@
 {
-  "name": "tp-lab-6-messenger",
+  "name": "tp-lab-7-messenger",
   "version": "1.0.0",
   "private": true,
-  "description": "ЛР6.a и ЛР6.b — АИС Обмен сообщениями, вариант 22",
+  "description": "ЛР7 — события, формы и localStorage, вариант 22",
   "scripts": {
     "test": "node tests/browser.cjs",
-    "format": "prettier --write UI tests package.json README.md",
-    "format:check": "prettier --check UI tests package.json README.md"
+    "format": "prettier --write UI scripts tests package.json README.md",
+    "format:check": "prettier --check UI scripts tests package.json README.md",
+    "start": "node scripts/serve.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1",

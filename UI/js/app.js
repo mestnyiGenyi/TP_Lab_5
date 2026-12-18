@@ -4,8 +4,9 @@
   const model = new namespace.MessengerModel(namespace.createSeedData());
   const view = new namespace.MessengerView(document);
   const config = window.MessengerConfig;
-  let userId = config.userId;
-  let chatId = config.chatId;
+  const restored = model.restore(); // Единственное чтение сохранения на старте.
+  let userId = model.sessionUserId;
+  let chatId = model.activeChatId || config.chatId;
   let skip = 0;
   let top = config.pageSize;
   let filter = {};
@@ -72,6 +73,7 @@
       settings: user ? model.getSettings(user.id) : {},
       notifications: model.notifications,
       version: model.version,
+      storageError: model.storageError,
       messageCount: user
         ? model.messages
             .getObjs(0, model.messages.size)
@@ -80,7 +82,13 @@
     });
   }
 
+  function persist() {
+    model.setSession(userId, currentChat()?.id || null);
+    return model.save();
+  }
+
   function finish(result, text) {
+    if (result) persist();
     render();
     view.showNotice(
       result ? text : 'Действие отклонено: проверьте данные и права пользователя.',
@@ -163,6 +171,7 @@
       chatId = id;
       skip = 0;
       filter = {};
+      persist();
       render();
       location.hash = 'chat';
       return true;
@@ -173,6 +182,7 @@
       chatId = model.chats.find((chat) => chat.memberIds.includes(id))?.id || null;
       skip = 0;
       filter = {};
+      persist();
       render();
       return true;
     },
@@ -232,6 +242,27 @@
         'Версия приложения обновлена',
       );
     },
+    loadMore() {
+      top += config.pageSize;
+      render();
+    },
+    showLatest() {
+      const count = api.getObjs(0, model.messages.size, { chatId: { eq: chatId } }).length;
+      return api.showMessages(
+        { sortBy: 'createdAt', order: 'asc' },
+        Math.max(0, Math.floor((count - 1) / config.pageSize) * config.pageSize),
+      );
+    },
+    findUser(query) {
+      return currentUser()
+        ? model.users.find((user) => user.login === query || user.phone === query) || null
+        : null;
+    },
+    save() {
+      const saved = persist();
+      render();
+      return saved;
+    },
     getState() {
       const user = currentUser();
       return {
@@ -244,11 +275,29 @@
           : [],
         settings: user ? model.getSettings(userId) : {},
         version: model.version,
+        storageError: model.storageError,
       };
     },
   };
 
-  // Единственная точка входа для демонстрации ЛР6.b из консоли браузера.
+  api.ready = (async () => {
+    try {
+      await model.initializeDemoAccounts();
+      if (!restored) persist();
+      render();
+      new namespace.MessengerController(document, api, view).bind();
+      if (!location.hash) location.hash = currentUser() ? 'home' : 'login';
+    } catch (error) {
+      view.showNotice(
+        'Не удалось запустить приложение. Откройте его через localhost в современном браузере.',
+        false,
+      );
+      console.error(error);
+    } finally {
+      document.getElementById('startup-status').hidden = true;
+      document.body.dataset.ready = 'true';
+    }
+  })();
+  // API ЛР6 сохранён для демонстрации; пользовательские действия обрабатывает Controller.
   window.Messenger = Object.freeze(api);
-  render();
 })(window.MessengerLab);

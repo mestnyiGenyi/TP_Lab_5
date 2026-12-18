@@ -43,6 +43,9 @@
       if (object.photoLink !== undefined && !this._isPhotoLink(object.photoLink)) return false;
       return (
         Array.isArray(object.attachments) &&
+        object.attachments.length <= 3 &&
+        object.attachments.reduce((total, file) => total + (file?.size || 0), 0) <=
+          window.MessengerConfig.maxAttachmentBytes &&
         object.attachments.every(
           (file) =>
             isRecord(file) &&
@@ -50,7 +53,9 @@
             isText(file.type) &&
             Number.isSafeInteger(file.size) &&
             file.size >= 0 &&
-            Object.keys(file).every((key) => ['name', 'size', 'type'].includes(key)),
+            file.size <= window.MessengerConfig.maxFileSize &&
+            (file.dataUrl === undefined || this._isAttachmentData(file)) &&
+            Object.keys(file).every((key) => ['name', 'size', 'type', 'dataUrl'].includes(key)),
         )
       );
     }
@@ -112,6 +117,21 @@
 
     clear() {
       this._objects = [];
+    }
+
+    _isAttachmentData(file) {
+      const safeType =
+        /^(text\/plain|image\/(png|jpeg|gif|webp)|application\/(pdf|zip|octet-stream))$/;
+      if (!safeType.test(file.type) || typeof file.dataUrl !== 'string') return false;
+      const prefix = `data:${file.type};base64,`;
+      if (!file.dataUrl.startsWith(prefix)) return false;
+      const payload = file.dataUrl.slice(prefix.length);
+      if (!/^[A-Za-z0-9+/]*={0,2}$/.test(payload)) return false;
+      try {
+        return atob(payload).length === file.size;
+      } catch {
+        return false;
+      }
     }
 
     _isPhotoLink(value) {

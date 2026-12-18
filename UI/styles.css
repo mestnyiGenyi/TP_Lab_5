@@ -118,17 +118,23 @@ small {
 
 .skip-link {
   position: fixed;
-  top: -100px;
+  top: 10px;
   left: 16px;
   z-index: 10;
   background: white;
   padding: 12px;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
 }
-
 .skip-link:focus {
-  top: 10px;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
 }
-
 .site-header {
   min-height: 90px;
   display: flex;
@@ -1309,5 +1315,122 @@ blockquote {
   }
   .attachment {
     overflow-wrap: anywhere;
+  }
+}
+
+/* ЛР7: формы, диалоги и состояния управления. */
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.account-grid {
+  display: grid;
+  gap: 24px;
+}
+.inline-form {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.inline-form .field {
+  flex: 1;
+  min-width: 180px;
+}
+.filter-panel .field {
+  flex: 1 1 180px;
+}
+.filter-panel .actions {
+  flex-basis: 100%;
+}
+.section-actions {
+  margin-top: 20px;
+}
+.person {
+  flex-wrap: wrap;
+}
+.person-actions {
+  margin-left: auto;
+}
+.storage-warning {
+  padding: 18px 30px;
+  background: #fff1df;
+  color: #724719;
+  border-bottom: 1px solid #edcfa5;
+}
+.storage-tools {
+  margin-top: 28px;
+}
+.attachment {
+  flex-wrap: wrap;
+}
+.attachment small {
+  display: block;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+dialog {
+  width: min(620px, calc(100vw - 32px));
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #172a3270;
+}
+@media (max-width: 760px) {
+  .account-actions {
+    gap: 8px;
+  }
+  .account-actions .button {
+    padding: 8px;
+    font-size: 0.75rem;
+  }
+  .account-actions .profile {
+    max-width: 115px;
+    overflow-wrap: anywhere;
+    font-size: 0.75rem;
+  }
+  .person-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+  .message-bottom {
+    overflow-wrap: anywhere;
+  }
+  .message-bottom > span {
+    max-width: 100%;
+    font-size: 0.7rem;
+  }
+  .inline-form .field {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+}
+.conversation {
+  max-height: 480px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.filter-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.filter-panel .field {
+  min-width: 0;
+}
+.filter-panel .actions {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .filter-panel {
+    grid-template-columns: 1fr;
+  }
+  .conversation {
+    max-height: 55vh;
   }
 }

@@ -12,6 +12,98 @@
       this._settings = {};
       this._notifications = [];
       this._version = '1.0';
+      this._sessionUserId = null;
+      this._activeChatId = null;
+      this._restoreAttempted = false;
+      this._storageLocked = false;
+      this._storageError = '';
+      this._saved = false;
+    }
+
+    get sessionUserId() {
+      return this._sessionUserId;
+    }
+    get activeChatId() {
+      return this._activeChatId;
+    }
+    get storageError() {
+      return this._storageError;
+    }
+    get saved() {
+      return this._saved;
+    }
+
+    restore(storage) {
+      if (this._restoreAttempted) return false;
+      this._restoreAttempted = true;
+      try {
+        const source = (storage || window.localStorage).getItem(window.MessengerConfig.storageKey);
+        if (source === null) return false;
+        const state = namespace.decodeSnapshot(JSON.parse(source));
+        this.messages = state.collection;
+        this._users = state.users;
+        this._chats = state.chats;
+        this._contacts = state.contacts;
+        this._calls = state.calls;
+        this._settings = state.settings;
+        this._credentials = new Map(state.credentials);
+        this._notifications = state.notifications;
+        this._version = state.version;
+        this._sessionUserId = state.sessionUserId;
+        this._activeChatId = state.activeChatId;
+        this._saved = true;
+        return true;
+      } catch {
+        this._storageLocked = true;
+        this._storageError =
+          'Не удалось прочитать сохранённые данные. Показаны начальные данные; исходное сохранение оставлено без изменений.';
+        return false;
+      }
+    }
+
+    save(storage) {
+      if (this._storageLocked) return false;
+      try {
+        const snapshot = {
+          schemaVersion: 1,
+          messages: this.messages.getObjs(0, this.messages.size),
+          users: this._users,
+          chats: this._chats,
+          contacts: this._contacts,
+          calls: this._calls,
+          settings: this._settings,
+          credentials: [...this._credentials],
+          notifications: this._notifications,
+          version: this._version,
+          sessionUserId: this._sessionUserId,
+          activeChatId: this._activeChatId,
+        };
+        (storage || window.localStorage).setItem(
+          window.MessengerConfig.storageKey,
+          JSON.stringify(snapshot),
+        );
+        this._saved = true;
+        this._storageError = '';
+        return true;
+      } catch {
+        this._saved = false;
+        this._storageError =
+          'Изменения применены, но браузер не смог их сохранить. Освободите место или разрешите хранение данных.';
+        return false;
+      }
+    }
+
+    async initializeDemoAccounts() {
+      for (const user of this._users) {
+        if (!this._credentials.has(user.id)) {
+          this._credentials.set(user.id, await this._hashPassword('Lab7Demo22!'));
+        }
+      }
+    }
+
+    setSession(userId, chatId = null) {
+      this._sessionUserId = userId;
+      this._activeChatId = chatId;
     }
 
     get users() {

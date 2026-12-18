@@ -1,0 +1,320 @@
+{
+  "passed": 69,
+  "total": 69,
+  "results": [
+    {
+      "test": "Начальная коллекция содержит 24 сообщения",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Сортировка id по умолчанию и top=10",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Пагинация skip=10, top=10",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "top=0 и страница за пределами массива",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Некорректная пагинация отклоняется",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Фильтр по автору",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Поиск по тексту без учёта регистра",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Фильтры по всем полям",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Сортировки по всем полям в обоих направлениях",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Сортировка по дате убывания",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Интервал дат",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Некорректный фильтр отклоняется",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "getObj для существующего и неизвестного id",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Защитное копирование Date, вложений и массива",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Валидное сообщение принимается",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Все обязательные поля проверяются",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Пустые поля и неверные типы отклоняются",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Граница длины 199 и 200",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "URL и вложения проверяются",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Добавление и отклонение повторного id",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Фильтр по необязательному photoLink",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Редактирование и сохранение остальных полей",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "id, author, createdAt неизменяемы",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Невалидная правка атомарна",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Неизвестный id и пустая правка отклоняются",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Удаление и повторное удаление",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "addAll возвращает отклонённые объекты",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Некорректный массив отклоняется",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "clear очищает коллекцию",
+      "passed": true,
+      "category": "collection"
+    },
+    {
+      "test": "Начальное заполнение только пустого хранилища и гостевой режим",
+      "passed": true
+    },
+    {
+      "test": "Неверный пароль не создаёт сеанс",
+      "passed": true
+    },
+    {
+      "test": "Вход по submit с клавиатуры",
+      "passed": true
+    },
+    {
+      "test": "Делегированный переход в чат и первые 10 элементов",
+      "passed": true
+    },
+    {
+      "test": "Кнопка подгружает следующие 10 без потери предыдущих",
+      "passed": true
+    },
+    {
+      "test": "Форма фильтра по автору и тексту",
+      "passed": true
+    },
+    {
+      "test": "Проверка интервала дат и сортировки",
+      "passed": true
+    },
+    {
+      "test": "Отправка формы с реальным файлом",
+      "passed": true
+    },
+    {
+      "test": "Сообщение вложение сеанс и Date восстанавливаются после reload",
+      "passed": true
+    },
+    {
+      "test": "Скачивание восстановленного вложения сохраняет исходные байты",
+      "passed": true
+    },
+    {
+      "test": "Делегированное редактирование нового сообщения через диалог",
+      "passed": true
+    },
+    {
+      "test": "Удаление требует подтверждения и сохраняется после reload",
+      "passed": true
+    },
+    {
+      "test": "Пустой текст и слишком большой файл отклоняются",
+      "passed": true
+    },
+    {
+      "test": "Небезопасный текст выводится как текст",
+      "passed": true
+    },
+    {
+      "test": "Добавление контакта по логину и отклонение дубля",
+      "passed": true
+    },
+    {
+      "test": "Контакт по телефону и ссылка набора номера",
+      "passed": true
+    },
+    {
+      "test": "Новый диалог и автоматическое добавление собеседника получателю",
+      "passed": true
+    },
+    {
+      "test": "Группа создаётся через форму и восстанавливается после reload",
+      "passed": true
+    },
+    {
+      "test": "Журнал звонков сохраняется",
+      "passed": true
+    },
+    {
+      "test": "Настройки формы сохраняются между перезагрузками",
+      "passed": true
+    },
+    {
+      "test": "Выход завершает сохранённый сеанс",
+      "passed": true
+    },
+    {
+      "test": "Регистрация из формы и вход после перезагрузки",
+      "passed": true
+    },
+    {
+      "test": "Обычный пользователь не получает административные действия",
+      "passed": true
+    },
+    {
+      "test": "Блокировка пользователя из динамического списка сохраняется",
+      "passed": true
+    },
+    {
+      "test": "Рассылка и номер версии изменяются через submit",
+      "passed": true
+    },
+    {
+      "test": "Заблокированная учётная запись не входит",
+      "passed": true
+    },
+    {
+      "test": "Настройка уведомлений управляет видимостью рассылки",
+      "passed": true
+    },
+    {
+      "test": "Мобильная вёрстка основных разделов",
+      "passed": true
+    },
+    {
+      "test": "restore вызывается один раз и восстанавливает Date",
+      "passed": true,
+      "category": "storage"
+    },
+    {
+      "test": "Пустая сохранённая коллекция не заменяется исходными сообщениями",
+      "passed": true,
+      "category": "storage"
+    },
+    {
+      "test": "Повреждённый JSON не перезаписывается",
+      "passed": true,
+      "category": "storage"
+    },
+    {
+      "test": "Нарушенные связи отвергаются без частичного восстановления",
+      "passed": true,
+      "category": "storage"
+    },
+    {
+      "test": "Неизвестная версия сохранения отвергается",
+      "passed": true,
+      "category": "storage"
+    },
+    {
+      "test": "Недопустимые даты отвергаются",
+      "passed": true,
+      "category": "storage"
+    },
+    {
+      "test": "Переполнение хранилища возвращает false и ошибку",
+      "passed": true,
+      "category": "storage"
+    },
+    {
+      "test": "JSON содержит ISO даты и не содержит открытых паролей",
+      "passed": true,
+      "category": "storage"
+    },
+    {
+      "test": "Отправка заблокированному адресату отклоняется",
+      "passed": true
+    },
+    {
+      "test": "Ошибка сохранения показана в реальном интерфейсе",
+      "passed": true
+    },
+    {
+      "test": "Восстановление повреждённого сохранения не стирает исходный JSON",
+      "passed": true
+    },
+    {
+      "test": "Ошибок JavaScript при пользовательских действиях нет",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

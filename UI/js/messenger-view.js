@@ -9,6 +9,7 @@
     }
 
     render(state) {
+      this._element('notice').hidden = true;
       const {
         user,
         chat,
@@ -27,6 +28,15 @@
       } = state;
       this._set('current-user', this._node('span', user ? user.fullName : 'Гость'));
       this._element('admin-link').hidden = user?.role !== 'admin';
+      this._element('logout').hidden = !user;
+      for (const element of this._document.querySelectorAll('[data-auth]')) element.hidden = !user;
+      for (const element of this._document.querySelectorAll('[data-admin]'))
+        element.hidden = user?.role !== 'admin';
+      this._element('storage-warning').hidden = !state.storageError;
+      this._element('storage-warning').textContent = state.storageError;
+      this._element('persistence-status').textContent = state.storageError
+        ? 'Не сохранено'
+        : 'Сохранено в браузере';
       this._element('chat-title').textContent = chat ? chat.title : 'Выберите беседу';
       this._element('chat-details').textContent = chat
         ? chat.type === 'group'
@@ -56,11 +66,15 @@
           return option;
         }),
       );
-      this._set('search-actions', ...(user ? [this._button('Применить фильтр', 'filter')] : []));
-      this._set(
-        'contact-actions',
-        ...(user ? [this._button('Добавить собеседника', 'add-contact')] : []),
-      );
+      const filterForm = this._element('message-filters');
+      filterForm.elements.sortBy.value = filter.sortBy || 'id';
+      filterForm.elements.order.value = filter.order || 'asc';
+      const localDate = (date) =>
+        date
+          ? `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+          : '';
+      filterForm.elements.dateFrom.value = localDate(filter.createdAt?.from);
+      filterForm.elements.dateTo.value = localDate(filter.createdAt?.to);
       this._element('message-summary').textContent = user
         ? `Показано ${messages.length ? skip + 1 : 0}–${skip + messages.length} из ${total} сообщений`
         : '';
@@ -70,13 +84,15 @@
           ? messages.map((message) => this._message(message, user, users))
           : [this._node('p', 'Сообщений по этим условиям нет.', 'empty muted')]),
       );
+      const more = this._button('Показать ещё 10', 'load-more');
+      more.hidden = skip + messages.length >= total;
+      const first = this._button('Сначала', 'first-page');
+      first.hidden = skip === 0 && top === 10;
       this._set(
         'pagination',
-        this._node(
-          'span',
-          `Страница ${Math.floor(skip / top) + 1} из ${Math.max(1, Math.ceil(total / top))}`,
-        ),
-        this._node('span', `По ${top} сообщений на странице`, 'muted'),
+        this._node('span', `Показано ${messages.length} из ${total}`, 'muted'),
+        first,
+        more,
       );
       this._set(
         'chat-list',
@@ -107,7 +123,7 @@
       this._set(
         'contacts-list',
         ...(contacts.length
-          ? contacts.map((person) => this._person(person))
+          ? contacts.map((person) => this._person(person, 'contact'))
           : [this._node('p', 'Список собеседников пуст.', 'muted')]),
       );
       this._set(
@@ -142,21 +158,52 @@
         'groups-list',
         ...chats
           .filter((item) => item.type === 'group')
-          .map((item) => this._node('p', `${item.title} · участников: ${item.memberIds.length}`)),
+          .map((item) => {
+            const link = this._node(
+              'a',
+              `${item.title} · участников: ${item.memberIds.length}`,
+              'person',
+            );
+            link.href = '#chat';
+            link.dataset.chatId = item.id;
+            return link;
+          }),
       );
       if (!chats.some((item) => item.type === 'group'))
         this._set('groups-list', this._node('p', 'Групповых чатов пока нет.', 'muted'));
+      this._element('settings-content').textContent = user
+        ? 'Выберите удобный вид приложения.'
+        : 'Войдите для изменения настроек.';
+      const settingsForm = this._document.querySelector('[data-form="settings"]');
+      settingsForm.elements.notifications.checked = Boolean(user && settings.notifications);
+      settingsForm.elements.compact.checked = Boolean(user && settings.compact);
+      const recipients = contacts.filter((person) => !person.blocked);
       this._set(
-        'settings-content',
-        this._node(
-          'p',
-          user
-            ? `Уведомления: ${settings.notifications ? 'включены' : 'выключены'}`
-            : 'Войдите для изменения настроек.',
-        ),
-        ...(user
-          ? [this._node('p', `Компактный вид: ${settings.compact ? 'включён' : 'выключен'}`)]
-          : []),
+        'call-recipient',
+        ...recipients.map((person) => {
+          const option = this._node('option', `${person.fullName} · ${person.phone}`);
+          option.value = person.id;
+          return option;
+        }),
+      );
+      if (!recipients.length) {
+        const option = this._node('option', 'Сначала добавьте собеседника');
+        option.value = '';
+        this._set('call-recipient', option);
+      }
+      this._set(
+        'group-members',
+        ...users
+          .filter((person) => person.id !== user?.id && !person.blocked)
+          .map((person) => {
+            const label = this._node('label', '', 'check');
+            const checkbox = this._node('input');
+            checkbox.type = 'checkbox';
+            checkbox.name = 'memberIds';
+            checkbox.value = person.id;
+            label.append(checkbox, this._node('span', person.fullName));
+            return label;
+          }),
       );
       this._document.body.classList.toggle('compact', Boolean(user && settings.compact));
       this._element('notifications').hidden =
@@ -187,9 +234,7 @@
         this._node('p', message.description, 'message-text'),
       );
       for (const file of message.attachments) {
-        article.append(
-          this._node('div', `${file.name} · ${file.size} байт · ${file.type}`, 'attachment'),
-        );
+        article.append(this._attachment(file));
       }
       if (message.photoLink) {
         const link = this._node('a', 'Ссылка на фотографию');
@@ -215,7 +260,7 @@
       return article;
     }
 
-    _person(person) {
+    _person(person, mode) {
       const row = this._node('div', '', 'person');
       const initials = person.fullName
         .split(' ')
@@ -232,6 +277,24 @@
         details,
         this._node('span', person.blocked ? 'Заблокирован' : 'Доступен', 'person-tail'),
       );
+      if (mode === 'contact' && !person.blocked) {
+        const actions = this._node('div', '', 'actions person-actions');
+        const chat = this._button('Написать', 'open-person');
+        chat.dataset.userId = person.id;
+        const call = this._node('a', 'Позвонить', 'button secondary');
+        call.href = `tel:${person.phone}`;
+        actions.append(chat, call);
+        row.append(actions);
+      }
+      if (mode === 'admin' && person.role !== 'admin') {
+        const button = this._button(
+          person.blocked ? 'Разблокировать' : 'Заблокировать',
+          'toggle-block',
+        );
+        button.dataset.userId = person.id;
+        button.dataset.blocked = String(person.blocked);
+        row.append(button);
+      }
       return row;
     }
 
@@ -241,7 +304,7 @@
         return;
       }
       const list = this._node('div');
-      for (const person of users) list.append(this._person(person));
+      for (const person of users) list.append(this._person(person, 'admin'));
       const heading = this._node('h2', 'Рассылки');
       this._set(
         'admin-content',
@@ -257,28 +320,24 @@
     }
 
     _renderAccount(user) {
-      if (user) {
-        this._set('account-content', this._node('p', `Вы вошли как ${user.fullName}.`));
-        return;
+      this._element('guest-account').hidden = Boolean(user);
+      this._element('account-content').textContent = user
+        ? `Вы вошли как ${user.fullName}.`
+        : 'Войдите или создайте новую учётную запись.';
+    }
+
+    _attachment(file) {
+      const row = this._node('div', '', 'attachment');
+      if (file.dataUrl) {
+        const link = this._node('a', file.name);
+        link.href = file.dataUrl;
+        link.download = file.name;
+        row.append(link);
+      } else {
+        row.append(this._node('strong', file.name));
       }
-      const fields = [
-        ['ФИО', 'text', 'fullName'],
-        ['Телефон', 'tel', 'phone'],
-        ['Email', 'email', 'email'],
-        ['Логин', 'text', 'login'],
-        ['Пароль', 'password', 'password'],
-      ].map(([label, type, name]) => {
-        const wrapper = this._node('label', label, 'field');
-        const input = this._node('input');
-        input.type = type;
-        input.name = name;
-        input.autocomplete = name === 'password' ? 'new-password' : 'off';
-        wrapper.append(input);
-        return wrapper;
-      });
-      const form = this._node('div', '', 'form-grid');
-      form.append(...fields, this._button('Зарегистрироваться', 'register'));
-      this._set('account-content', form);
+      row.append(this._node('small', `${file.size} байт · ${file.type}`));
+      return row;
     }
 
     _button(label, action, className = 'button secondary') {

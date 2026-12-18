@@ -3,14 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="АИС Обмен сообщениями — лабораторная работа 6, вариант 22" />
+    <meta name="description" content="АИС Обмен сообщениями — лабораторная работа 7, вариант 22" />
     <title>На связи — обмен сообщениями</title>
     <link rel="stylesheet" href="styles.css" />
     <script defer src="js/config.js"></script>
     <script defer src="js/data.js"></script>
     <script defer src="js/message-collection.js"></script>
+    <script defer src="js/storage.js"></script>
     <script defer src="js/messenger-model.js"></script>
     <script defer src="js/messenger-view.js"></script>
+    <script defer src="js/controller.js"></script>
     <script defer src="js/app.js"></script>
     <script defer src="js/console-demo.js"></script>
   </head>
@@ -26,9 +28,16 @@
         <a href="#contacts">Собеседники</a>
         <a href="#calls">Звонки</a>
       </nav>
-      <div id="current-user" class="profile"></div>
+      <div class="account-actions">
+        <div id="current-user" class="profile"></div>
+        <button id="logout" type="button" class="button secondary" data-action="logout" hidden>
+          Выйти
+        </button>
+      </div>
     </header>
 
+    <p id="startup-status" class="panel" role="status">Загружаем переписки…</p>
+    <div id="storage-warning" class="storage-warning" role="alert" hidden></div>
     <div class="workspace">
       <aside class="sidebar" aria-label="Навигация по общению">
         <div class="sidebar-top">
@@ -91,31 +100,65 @@
             <h1 id="chat-title"></h1>
             <p id="chat-details" class="muted"></p>
           </div>
-          <div id="message-filters" class="panel filter-panel">
+          <form id="message-filters" data-form="filter" class="panel filter-panel">
             <label class="field"
-              >Текст сообщения<input id="filter-description" type="search" readonly
+              >Текст сообщения<input id="filter-description" name="description" type="search"
             /></label>
+            <label class="field">Автор<select id="filter-author" name="author"></select></label>
+            <label class="field">С даты<input name="dateFrom" type="date" /></label>
+            <label class="field">По дату<input name="dateTo" type="date" /></label>
             <label class="field"
-              >Автор<select id="filter-author" aria-readonly="true"></select
-            ></label>
-            <div id="search-actions" class="actions"></div>
-          </div>
+              >Сортировать<select name="sortBy">
+                <option value="id">По номеру</option>
+                <option value="createdAt">По дате</option>
+                <option value="description">По тексту</option>
+                <option value="author">По автору</option>
+                <option value="chatId">По чату</option>
+                <option value="recipientId">По адресату</option>
+                <option value="attachments">По вложениям</option>
+                <option value="photoLink">По ссылке на фото</option>
+              </select></label
+            >
+            <label class="field"
+              >Порядок<select name="order">
+                <option value="asc">По возрастанию</option>
+                <option value="desc">По убыванию</option>
+              </select></label
+            >
+            <div class="actions">
+              <button class="button primary" type="submit">Применить фильтр</button
+              ><button class="button secondary" type="button" data-action="reset-filter">
+                Сбросить
+              </button>
+            </div>
+          </form>
           <p id="message-summary" class="muted" role="status" aria-live="polite"></p>
           <div id="messages" class="conversation" aria-label="История сообщений"></div>
           <div id="pagination" class="pagination" aria-label="Страницы сообщений"></div>
-          <div id="composer" class="composer">
+          <form id="composer" data-form="send" class="composer">
             <label for="message-text">Новое сообщение</label>
             <textarea
               id="message-text"
+              name="description"
               maxlength="199"
               rows="2"
               placeholder="Напишите сообщение…"
+              required
             ></textarea>
             <div class="composer-bottom">
-              <span class="muted">Текст до 199 символов · вложения</span>
-              <button type="button" class="button primary" data-action="send">Отправить</button>
+              <label class="file-control"
+                >Прикрепить файлы<input
+                  name="attachments"
+                  type="file"
+                  multiple
+                  accept=".txt,.pdf,.png,.jpg,.jpeg,.gif,.webp,.zip"
+              /></label>
+              <button type="submit" class="button primary">Отправить</button>
             </div>
-          </div>
+            <p class="help">
+              До 199 символов. Не более 3 файлов: до 256 КБ каждый, до 512 КБ вместе.
+            </p>
+          </form>
           <div id="guest-message" class="panel" hidden>
             <p>Войдите, чтобы просматривать переписку и отправлять сообщения.</p>
             <a href="#login" class="button primary">Войти</a>
@@ -128,7 +171,18 @@
             <h1 id="contacts-title">Собеседники</h1>
             <p class="muted">Добавляйте людей по логину или номеру телефона.</p>
           </div>
-          <div id="contact-actions" class="actions section-actions"></div>
+          <form data-form="contact" data-auth class="panel inline-form section-actions">
+            <label class="field"
+              >Логин или телефон<input name="query" required placeholder="Например, denis.o"
+            /></label>
+            <button type="submit" class="button primary">Добавить собеседника</button>
+          </form>
+          <form data-form="find-user" data-auth class="panel inline-form section-actions">
+            <label class="field"
+              >Начать новую переписку<input name="query" required placeholder="Логин или телефон"
+            /></label>
+            <button type="submit" class="button secondary">Открыть диалог</button>
+          </form>
           <div id="contacts-list" class="panel"></div>
         </section>
 
@@ -138,16 +192,66 @@
             <h1 id="calls-title">История звонков</h1>
           </div>
           <div class="panel"><ul id="calls-list" class="call-list"></ul></div>
+          <form data-form="call" data-auth class="panel form-grid section-actions">
+            <h2>Запись о звонке</h2>
+            <p class="muted">Укажите результат разговора, чтобы сохранить его в истории.</p>
+            <label class="field"
+              >Собеседник<select id="call-recipient" name="recipientId" required></select
+            ></label>
+            <label class="field"
+              >Длительность в секундах<input
+                name="duration"
+                type="number"
+                min="0"
+                step="1"
+                value="0"
+                required
+            /></label>
+            <label class="field"
+              >Статус<select name="status">
+                <option value="completed">Завершён</option>
+                <option value="missed">Пропущен</option>
+                <option value="cancelled">Отменён</option>
+              </select></label
+            >
+            <button class="button primary" type="submit">Сохранить звонок</button>
+          </form>
         </section>
 
         <section id="group" class="screen narrow" aria-labelledby="group-title">
           <div class="page-heading"><h1 id="group-title">Групповые чаты</h1></div>
-          <div id="groups-list" class="panel"></div>
+          <div id="groups-list" class="panel section-actions"></div>
+          <form data-form="group" data-auth class="panel form-grid">
+            <h2>Создать групповой чат</h2>
+            <label class="field">Название<input name="title" maxlength="80" required /></label>
+            <fieldset>
+              <legend>Участники</legend>
+              <p class="help">Выберите минимум двух собеседников.</p>
+              <div id="group-members"></div>
+            </fieldset>
+            <button class="button primary" type="submit">Создать группу</button>
+          </form>
         </section>
 
         <section id="settings" class="screen narrow" aria-labelledby="settings-title">
           <div class="page-heading"><h1 id="settings-title">Настройки приложения</h1></div>
-          <div id="settings-content" class="panel"></div>
+          <p id="settings-content" class="muted"></p>
+          <form data-form="settings" data-auth class="panel form-grid">
+            <label class="check"
+              ><input name="notifications" type="checkbox" />Показывать уведомления</label
+            >
+            <label class="check"
+              ><input name="compact" type="checkbox" />Компактный вид сообщений</label
+            >
+            <button class="button primary" type="submit">Сохранить настройки</button>
+          </form>
+          <div class="panel section-actions storage-tools">
+            <h2>Данные на этом устройстве</h2>
+            <p>Переписки и настройки сохраняются в этом браузере.</p>
+            <button type="button" class="button danger" data-action="reset-storage">
+              Сбросить сохранённые данные
+            </button>
+          </div>
         </section>
 
         <section id="admin" class="screen" aria-labelledby="admin-title">
@@ -155,12 +259,91 @@
             <p class="eyebrow">УПРАВЛЕНИЕ</p>
             <h1 id="admin-title">Администратор</h1>
           </div>
-          <div id="admin-content" class="panel"></div>
+          <div id="admin-content" class="panel section-actions"></div>
+          <form data-form="broadcast" data-admin class="panel form-grid section-actions">
+            <h2>Новая рассылка</h2>
+            <label class="field"
+              >Сообщение<textarea name="description" maxlength="199" rows="3" required></textarea>
+            </label>
+            <label class="field"
+              >Тип<select name="type">
+                <option value="notification">Уведомление</option>
+                <option value="advertisement">Реклама</option>
+              </select></label
+            >
+            <button class="button primary" type="submit">Создать рассылку</button>
+          </form>
+          <form data-form="version" data-admin class="panel inline-form">
+            <label class="field"
+              >Версия приложения<input
+                name="version"
+                pattern="[0-9]+\.[0-9]+(\.[0-9]+)?"
+                placeholder="1.1"
+                required
+            /></label>
+            <button class="button secondary" type="submit">Обновить версию</button>
+          </form>
         </section>
 
         <section id="login" class="screen narrow" aria-labelledby="login-title">
           <div class="page-heading"><h1 id="login-title">Вход и регистрация</h1></div>
-          <div id="account-content" class="panel"></div>
+          <p id="account-content"></p>
+          <div id="guest-account" class="account-grid">
+            <form data-form="login" class="panel form-grid">
+              <h2>Вход</h2>
+              <label class="field"
+                >Логин<input name="login" autocomplete="username" required
+              /></label>
+              <label class="field"
+                >Пароль<input
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+              /></label>
+              <button class="button primary" type="submit">Войти</button>
+              <p class="help">
+                Учебный вход: <strong>danila.b</strong><br />Пароль: <strong>Lab7Demo22!</strong>
+              </p>
+            </form>
+            <form data-form="register" class="panel form-grid">
+              <h2>Регистрация</h2>
+              <label class="field"
+                >ФИО<input name="fullName" maxlength="100" autocomplete="name" required
+              /></label>
+              <label class="field"
+                >Телефон<input
+                  name="phone"
+                  type="tel"
+                  pattern="\+[0-9]{10,15}"
+                  placeholder="+375291234567"
+                  autocomplete="tel"
+                  required
+              /></label>
+              <label class="field"
+                >Email<input name="email" type="email" autocomplete="email" required
+              /></label>
+              <label class="field"
+                >Логин<input
+                  name="login"
+                  minlength="3"
+                  maxlength="30"
+                  pattern="[a-zA-Z0-9._-]{3,30}"
+                  autocomplete="username"
+                  required
+              /></label>
+              <label class="field"
+                >Пароль<input
+                  name="password"
+                  type="password"
+                  minlength="8"
+                  maxlength="128"
+                  autocomplete="new-password"
+                  required
+              /></label>
+              <button class="button primary" type="submit">Зарегистрироваться</button>
+            </form>
+          </div>
         </section>
         <noscript
           ><p class="panel">Для работы приложения включите JavaScript в браузере.</p></noscript
@@ -169,9 +352,36 @@
     </div>
     <footer class="site-footer">
       <span>На связи · АИС «Обмен сообщениями»</span>
-      <span>Лабораторная работа 6 · Вариант 22 · Группа 7а · 2026</span>
-      <span id="app-version"></span>
+      <span>Лабораторная работа 7 · Вариант 22 · Группа 7а · 2026</span>
+      <span id="app-version"></span><span id="persistence-status" role="status"></span>
     </footer>
+    <dialog id="message-dialog" aria-labelledby="edit-title">
+      <form data-form="edit" class="form-grid">
+        <h2 id="edit-title">Изменить сообщение</h2>
+        <input type="hidden" name="id" />
+        <label class="field"
+          >Текст сообщения<textarea name="description" maxlength="199" rows="4" required></textarea>
+        </label>
+        <label class="check"
+          ><input name="removeAttachments" type="checkbox" />Удалить вложения</label
+        >
+        <div class="actions">
+          <button type="submit" class="button primary">Сохранить изменения</button
+          ><button type="button" data-action="close-dialog" class="button secondary">Отмена</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+      <form data-form="delete" class="form-grid">
+        <h2 id="delete-title">Удалить сообщение</h2>
+        <input type="hidden" name="id" />
+        <p>Сообщение будет удалено из этой переписки.</p>
+        <div class="actions">
+          <button class="button danger" type="submit">Подтвердить удаление</button
+          ><button class="button secondary" type="button" data-action="close-dialog">Отмена</button>
+        </div>
+      </form>
+    </dialog>
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
   </body>
 </html>
